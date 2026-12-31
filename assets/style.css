@@ -1482,3 +1482,9 @@ body.intro-lock { overflow: hidden; }
 @media (max-width: 560px) {
   .contact__value { font-size: clamp(15px, 4.6vw, 20px); }
 }
+
+@media (max-width: 560px) {
+  .contact__row { display: grid; gap: 4px; }
+  .contact__value { margin-left: 0; text-align: left; min-width: 0; }
+}
+.contact__value { min-width: 0; }
