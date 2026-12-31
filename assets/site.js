@@ -240,9 +240,8 @@ const CONTACT = {
     const parallaxItems = Array.prototype.slice.call(
       document.querySelectorAll(".work-item__media")
     );
-    const bannerImg = document.querySelector("[data-banner] img");
 
-    if (parallaxItems.length || bannerImg) {
+    if (parallaxItems.length) {
       let queued = false;
 
       const update = function () {
@@ -257,16 +256,6 @@ const CONTACT = {
           const clamped = Math.max(-1, Math.min(1, progress));
           el.style.transform = "translate3d(0, " + (clamped * -16).toFixed(2) + "px, 0)";
         });
-
-        if (bannerImg) {
-          const bRect = bannerImg.getBoundingClientRect();
-          if (bRect.bottom > -200 && bRect.top < vh + 200) {
-            const bProgress = (bRect.top + bRect.height / 2 - vh / 2) / vh;
-            const bClamped = Math.max(-1, Math.min(1, bProgress));
-            bannerImg.style.transform =
-              "translate3d(0, " + (bClamped * -26).toFixed(2) + "px, 0) scale(1.08)";
-          }
-        }
       };
 
       const requestUpdate = function () {
