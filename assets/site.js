@@ -453,11 +453,6 @@ const CONTACT = {
       heroArt.style.transform =
         "perspective(1400px) translate3d(" + (hx * -16).toFixed(2) + "px," + (hy * -11).toFixed(2) + "px,0) " +
         "rotateX(" + (hy * 1.4).toFixed(2) + "deg) rotateY(" + (hx * -1.8).toFixed(2) + "deg)";
-      document.querySelectorAll("[data-pieces] .hero__piece").forEach(function (piece) {
-        const depth = parseFloat(piece.style.getPropertyValue("--depth")) || 0.5;
-        piece.style.transform =
-          "translate3d(" + (hx * -26 * depth).toFixed(2) + "px," + (hy * -18 * depth).toFixed(2) + "px,0)";
-      });
       if (heroStreaks) {
         heroStreaks.style.transform =
           "translate3d(" + (hx * -34).toFixed(2) + "px," + (hy * -22).toFixed(2) + "px,0)";
