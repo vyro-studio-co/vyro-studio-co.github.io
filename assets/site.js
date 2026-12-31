@@ -443,7 +443,7 @@ const CONTACT = {
   const heroStreaks = document.querySelector("[data-streaks]");
   const heroGhost = document.querySelector(".hero__ghost");
 
-  if (finePointer && !reduced && heroArt) {
+  if (!reduced && heroArt) {
     let hx = 0, hy = 0, tx = 0, ty = 0, raf = null;
 
     const applyHero = function () {
@@ -451,10 +451,11 @@ const CONTACT = {
       hx += (tx - hx) * 0.09;
       hy += (ty - hy) * 0.09;
       heroArt.style.transform =
-        "translate3d(" + (hx * -16).toFixed(2) + "px," + (hy * -11).toFixed(2) + "px,0) scale(1.02)";
+        "perspective(1400px) translate3d(" + (hx * -16).toFixed(2) + "px," + (hy * -11).toFixed(2) + "px,0) " +
+        "rotateX(" + (hy * 1.4).toFixed(2) + "deg) rotateY(" + (hx * -1.8).toFixed(2) + "deg)";
       if (heroStreaks) {
         heroStreaks.style.transform =
-          "translate3d(" + (hx * -32).toFixed(2) + "px," + (hy * -20).toFixed(2) + "px,0)";
+          "translate3d(" + (hx * -34).toFixed(2) + "px," + (hy * -22).toFixed(2) + "px,0)";
       }
       if (heroGhost) {
         heroGhost.style.transform =
@@ -463,7 +464,9 @@ const CONTACT = {
       if (Math.abs(tx - hx) > 0.002 || Math.abs(ty - hy) > 0.002) raf = requestAnimationFrame(applyHero);
     };
 
+    // Mouse and trackpad only; a finger dragging the page must not move it.
     window.addEventListener("pointermove", function (event) {
+      if (event.pointerType && event.pointerType !== "mouse") return;
       tx = (event.clientX / window.innerWidth - 0.5) * 2;
       ty = (event.clientY / window.innerHeight - 0.5) * 2;
       if (!raf) raf = requestAnimationFrame(applyHero);
