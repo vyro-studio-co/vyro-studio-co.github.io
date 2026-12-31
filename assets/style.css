@@ -1475,3 +1475,10 @@ body.intro-lock { overflow: hidden; }
   .hero__actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .hero__actions .btn { justify-content: center; }
 }
+
+/* Contact values: long addresses must never run off the edge */
+.contact__row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.contact__value { overflow-wrap: anywhere; word-break: break-word; text-align: right; margin-left: auto; }
+@media (max-width: 560px) {
+  .contact__value { font-size: clamp(15px, 4.6vw, 20px); }
+}
