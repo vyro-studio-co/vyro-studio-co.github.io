@@ -365,6 +365,24 @@ const CONTACT = {
     state.forEach(function (api) { videoObserver.observe(api.player); });
   }
 
+  /* Cinematic section seams: the hairline draws and the light passes once --- */
+  if ("IntersectionObserver" in window) {
+    const cineObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            cineObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".section").forEach(function (s) { cineObserver.observe(s); });
+  } else {
+    document.querySelectorAll(".section").forEach(function (s) { s.classList.add("is-in"); });
+  }
+
   /* Soft cursor light and pointer-driven depth, desktop pointers only ------ */
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -417,6 +435,39 @@ const CONTACT = {
         player.style.transform = "";
       });
     });
+  }
+
+  /* Hero depth: artwork, light streaks and the ghost wordmark move apart
+     with the pointer, a few pixels of parallax, nothing more. */
+  const heroArt = document.querySelector("[data-hero-art]");
+  const heroStreaks = document.querySelector("[data-streaks]");
+  const heroGhost = document.querySelector(".hero__ghost");
+
+  if (finePointer && !reduced && heroArt) {
+    let hx = 0, hy = 0, tx = 0, ty = 0, raf = null;
+
+    const applyHero = function () {
+      raf = null;
+      hx += (tx - hx) * 0.09;
+      hy += (ty - hy) * 0.09;
+      heroArt.style.transform =
+        "translate3d(" + (hx * -16).toFixed(2) + "px," + (hy * -11).toFixed(2) + "px,0) scale(1.02)";
+      if (heroStreaks) {
+        heroStreaks.style.transform =
+          "translate3d(" + (hx * -32).toFixed(2) + "px," + (hy * -20).toFixed(2) + "px,0)";
+      }
+      if (heroGhost) {
+        heroGhost.style.transform =
+          "translate3d(calc(-50% + " + (hx * 12).toFixed(2) + "px), calc(-50% + " + (hy * 9).toFixed(2) + "px), 0)";
+      }
+      if (Math.abs(tx - hx) > 0.002 || Math.abs(ty - hy) > 0.002) raf = requestAnimationFrame(applyHero);
+    };
+
+    window.addEventListener("pointermove", function (event) {
+      tx = (event.clientX / window.innerWidth - 0.5) * 2;
+      ty = (event.clientY / window.innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(applyHero);
+    }, { passive: true });
   }
 
   /* Project overlay: open a film full size --------------------------------- */

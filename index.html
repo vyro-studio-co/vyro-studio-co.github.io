@@ -63,9 +63,6 @@
 <main>
 
   <section class="hero" aria-labelledby="hero-title">
-    <video class="hero__film" data-hero-film autoplay muted loop playsinline preload="auto"
-           poster="media/hero-poster.jpg" src="media/hero-loop.mp4" aria-hidden="true" tabindex="-1"></video>
-    <span class="hero__scrim" aria-hidden="true"></span>
     <span class="hero__ghost" aria-hidden="true">VYRO</span>
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__inner">
@@ -80,6 +77,32 @@
         <a class="btn btn--primary" href="#work">Explore our work</a>
         <a class="btn btn--ghost" href="#contact">Start a project</a>
       </div>
+      <figure class="hero__media reveal">
+        <div class="hero__frame" data-hero-art>
+          <img src="media/hero-art.jpg" width="1226" height="614" fetchpriority="high" decoding="async"
+               alt="A perfume bottle, a diamond pendant on a chain and a running shoe, lit gold and green over broken glass.">
+        </div>
+        <svg class="hero__streaks" data-streaks viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b8892f" stop-opacity="0.1"/>
+              <stop offset="35%" stop-color="#e0b25c" stop-opacity="0.95"/>
+              <stop offset="65%" stop-color="#f4d79a" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#b8892f" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path class="streak streak--base" d="M-40 610 C 250 512, 430 300, 760 300 S 1180 430, 1640 296"/>
+            <path class="streak streak--run" d="M-40 610 C 250 512, 430 300, 760 300 S 1180 430, 1640 296"/>
+            <path class="streak streak--base" d="M-40 742 C 300 706, 520 462, 900 474 S 1300 630, 1640 512"/>
+            <path class="streak streak--run s2" d="M-40 742 C 300 706, 520 462, 900 474 S 1300 630, 1640 512"/>
+            <path class="streak streak--base" d="M120 962 C 420 812, 700 716, 980 754 S 1400 908, 1640 828"/>
+            <path class="streak streak--run s3" d="M120 962 C 420 812, 700 716, 980 754 S 1400 908, 1640 828"/>
+            <path class="streak streak--base" d="M-40 404 C 240 292, 520 168, 900 190 S 1420 300, 1640 232"/>
+            <path class="streak streak--run s4" d="M-40 404 C 240 292, 520 168, 900 190 S 1420 300, 1640 232"/>
+          </g>
+        </svg>
+      </figure>
       <dl class="hero__stats reveal">
         <div><dt>Spec films</dt><dd data-count="2" data-count-pad="2">02</dd></div>
         <div><dt>Total runtime</dt><dd data-count="50" data-count-clock="1">0:50</dd></div>
