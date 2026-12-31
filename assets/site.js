@@ -7,9 +7,10 @@
    Leave a value as an empty string and the row shows a placeholder instead.
    -------------------------------------------------------------------------- */
 const CONTACT = {
-  email: "",                 // e.g. "studio@vyro.studio"
-  whatsapp: "",              // full international number, digits only, e.g. "201012345678"
-  instagram: ""              // handle without the @, e.g. "vyro.studio"
+  whatsapp: "201064334890",                              // digits only, international
+  whatsappDisplay: "+20 106 433 4890",                   // exactly how it appears on the page
+  email: "abdallhahmedhemdan@gmail.com",
+  message: "Hi VYRO Studio, I would like to talk about a product film. Here is what we are launching: "
 };
 
 (function () {
@@ -17,30 +18,24 @@ const CONTACT = {
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Contact rows ---------------------------------------------------------- */
+  /* Contact: WhatsApp and email ------------------------------------------- */
   document.querySelectorAll("[data-contact]").forEach(function (el) {
     const key = el.getAttribute("data-contact");
-    const value = (CONTACT[key] || "").trim();
 
-    if (!value) {
-      el.classList.add("is-empty");
-      el.setAttribute("aria-disabled", "true");
+    if (key === "email") {
+      if (!CONTACT.email) return;
+      el.textContent = CONTACT.email;
+      el.setAttribute("href", "mailto:" + CONTACT.email);
       return;
     }
 
-    if (key === "email") {
-      el.textContent = value;
-      el.setAttribute("href", "mailto:" + value);
-    } else if (key === "whatsapp") {
-      const digits = value.replace(/[^\d]/g, "");
-      el.textContent = "+" + digits;
-      el.setAttribute("href", "https://wa.me/" + digits);
-      el.setAttribute("target", "_blank");
-      el.setAttribute("rel", "noopener");
-    } else if (key === "instagram") {
-      const handle = value.replace(/^@/, "");
-      el.textContent = "@" + handle;
-      el.setAttribute("href", "https://instagram.com/" + handle);
+    const value = (CONTACT[key] || "").replace(/[^\d]/g, "");
+    if (!value) return;
+
+    if (key === "whatsapp") {
+      el.textContent = CONTACT.whatsappDisplay || "+" + value;
+      const text = CONTACT.message ? "?text=" + encodeURIComponent(CONTACT.message) : "";
+      el.setAttribute("href", "https://wa.me/" + value + text);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener");
     }
@@ -72,6 +67,47 @@ const CONTACT = {
     window.addEventListener("keydown", function (event) {
       if (event.key === "Escape") setMenu(false);
     });
+  }
+
+  /* Intro: black screen, lime line, VYRO, tagline. Once per session. -------- */
+  const intro = document.querySelector("[data-intro]");
+
+  if (intro) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("vyro-intro") === "1"; } catch (e) {}
+
+    if (reduced || seen) {
+      intro.remove();
+    } else {
+      try { sessionStorage.setItem("vyro-intro", "1"); } catch (e) {}
+      document.body.classList.add("intro-lock");
+
+      let finished = false;
+      const finish = function () {
+        if (finished) return;
+        finished = true;
+        intro.classList.add("is-done");
+        document.body.classList.remove("intro-lock");
+        window.setTimeout(function () {
+          if (intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 800);
+      };
+
+      const timer = window.setTimeout(finish, 2500);
+      const skip = intro.querySelector("[data-intro-skip]");
+      if (skip) {
+        skip.addEventListener("click", function () {
+          window.clearTimeout(timer);
+          finish();
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          window.clearTimeout(timer);
+          finish();
+        }
+      });
+    }
   }
 
   /* Display headings: split into words so each one can rise out of a mask - */
@@ -327,6 +363,108 @@ const CONTACT = {
     );
 
     state.forEach(function (api) { videoObserver.observe(api.player); });
+  }
+
+  /* Soft cursor light and pointer-driven depth, desktop pointers only ------ */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (finePointer && !reduced) {
+    const dot = document.querySelector("[data-cursor]");
+
+    if (dot) {
+      let cx = window.innerWidth / 2;
+      let cy = window.innerHeight / 2;
+      let tx = cx;
+      let ty = cy;
+      let running = false;
+
+      const step = function () {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        dot.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
+        if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
+          requestAnimationFrame(step);
+        } else {
+          running = false;
+        }
+      };
+
+      window.addEventListener("pointermove", function (event) {
+        tx = event.clientX;
+        ty = event.clientY;
+        dot.classList.add("is-on");
+        if (!running) {
+          running = true;
+          requestAnimationFrame(step);
+        }
+      }, { passive: true });
+    }
+
+    // Depth: the poster tilts a couple of degrees toward the pointer.
+    document.querySelectorAll(".work-item").forEach(function (item) {
+      const player = item.querySelector(".player");
+      if (!player) return;
+
+      item.addEventListener("pointermove", function (event) {
+        const rect = player.getBoundingClientRect();
+        const rx = ((event.clientY - rect.top) / rect.height - 0.5) * -4;
+        const ry = ((event.clientX - rect.left) / rect.width - 0.5) * 4;
+        player.style.transform =
+          "perspective(1000px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      });
+
+      item.addEventListener("pointerleave", function () {
+        player.style.transform = "";
+      });
+    });
+  }
+
+  /* Project overlay: open a film full size --------------------------------- */
+  const project = document.querySelector("[data-project]");
+  const projectVideo = document.querySelector("[data-project-video]");
+
+  if (project && projectVideo && typeof project.showModal === "function") {
+    const openers = document.querySelectorAll("[data-project-open]");
+
+    openers.forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const item = button.closest(".work-item");
+        if (!item) return;
+
+        const source = item.querySelector("[data-video]");
+        const title = item.querySelector(".card__brand");
+        const cat = item.querySelector(".card__category");
+        const proof = item.querySelector(".card__proof");
+
+        projectVideo.src = source ? source.getAttribute("src") : "";
+        projectVideo.poster = source ? source.getAttribute("poster") : "";
+        project.querySelector("[data-project-title]").textContent = title ? title.textContent : "";
+        project.querySelector("[data-project-cat]").textContent = cat ? cat.textContent : "";
+        project.querySelector("[data-project-proof]").textContent = proof ? proof.textContent : "";
+
+        project.showModal();
+        const attempt = projectVideo.play();
+        if (attempt && typeof attempt.catch === "function") attempt.catch(function () {});
+      });
+    });
+
+    const close = function () {
+      projectVideo.pause();
+      projectVideo.removeAttribute("src");
+      project.close();
+    };
+
+    project.querySelector("[data-project-close]").addEventListener("click", close);
+    project.addEventListener("click", function (event) {
+      if (event.target === project) close();
+    });
+    project.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      close();
+    });
   }
 
   // Sound stops when the tab is hidden.

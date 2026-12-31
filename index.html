@@ -19,6 +19,17 @@
 </head>
 <body>
 
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__inner">
+    <span class="intro__line"></span>
+    <div class="intro__letters"><span>V</span><span>Y</span><span>R</span><span>O</span></div>
+    <p class="intro__tag">Creative thinking. Visual impact.</p>
+  </div>
+  <button class="intro__skip" type="button" data-intro-skip>Skip intro</button>
+</div>
+
+<div class="cursor" data-cursor aria-hidden="true"></div>
+
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="top">
@@ -66,7 +77,7 @@
       </h1>
       <p class="hero__lede reveal">Product commercials, UGC ads and brand films for DTC brands, agencies and online stores. Built from your own product photography, cut for feed and paid social.</p>
       <div class="hero__actions reveal">
-        <a class="btn btn--primary" href="#work">See the work</a>
+        <a class="btn btn--primary" href="#work">Explore our work</a>
         <a class="btn btn--ghost" href="#contact">Start a project</a>
       </div>
       <dl class="hero__stats reveal">
@@ -112,7 +123,7 @@
                      poster="media/aromatica-poster.jpg"
                      muted loop playsinline preload="metadata"
                      aria-label="Aromatica, thirty second vertical product commercial"></video>
-              <span class="player__hover-play" aria-hidden="true"><i></i></span>
+              <button class="player__hover-play" type="button" data-project-open aria-label="Open project"><i></i></button>
               <button class="player__play" type="button" data-play hidden aria-label="Play Aromatica film">
                 <span class="player__play-icon" aria-hidden="true"></span>
               </button>
@@ -145,7 +156,7 @@
                      poster="media/puro-poster.jpg"
                      muted loop playsinline preload="metadata"
                      aria-label="PURO, twenty second landscape product commercial"></video>
-              <span class="player__hover-play" aria-hidden="true"><i></i></span>
+              <button class="player__hover-play" type="button" data-project-open aria-label="Open project"><i></i></button>
               <button class="player__play" type="button" data-play hidden aria-label="Play PURO film">
                 <span class="player__play-icon" aria-hidden="true"></span>
               </button>
@@ -339,23 +350,29 @@
 
       <ul class="contact__list">
         <li class="contact__row reveal">
-          <span class="contact__label">Email</span>
-          <a class="contact__value" data-contact="email" href="#contact" rel="noopener">Add email</a>
-        </li>
-        <li class="contact__row reveal">
           <span class="contact__label">WhatsApp</span>
-          <a class="contact__value" data-contact="whatsapp" href="#contact" rel="noopener">Add WhatsApp number</a>
+          <a class="contact__value" data-contact="whatsapp" href="https://wa.me/201064334890" target="_blank" rel="noopener">+20 106 433 4890</a>
         </li>
         <li class="contact__row reveal">
-          <span class="contact__label">Instagram</span>
-          <a class="contact__value" data-contact="instagram" href="#contact" rel="noopener">Add Instagram handle</a>
+          <span class="contact__label">Email</span>
+          <a class="contact__value" data-contact="email" href="mailto:abdallhahmedhemdan@gmail.com">abdallhahmedhemdan@gmail.com</a>
         </li>
       </ul>
-      <p class="contact__note reveal">Email or WhatsApp. No calls.</p>
+      <p class="contact__note reveal">WhatsApp or email. No calls.</p>
     </div>
   </section>
 
 </main>
+
+<dialog class="project" data-project>
+  <button class="project__close" type="button" data-project-close aria-label="Close project">Close</button>
+  <div class="project__media"><video data-project-video controls playsinline preload="metadata"></video></div>
+  <div class="project__body">
+    <p class="project__cat" data-project-cat></p>
+    <h3 class="project__title" data-project-title></h3>
+    <p class="project__proof" data-project-proof></p>
+  </div>
+</dialog>
 
 <footer class="footer">
   <div class="wrap footer__inner">
