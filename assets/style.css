@@ -278,13 +278,50 @@ p { margin: 0; }
   aspect-ratio: 16 / 9;
 }
 
-.hero__art {
+/* The still, the product layers and the slow zoom all live in one wrapper so
+   the layers stay locked to the picture while it drifts. */
+.hero__zoom {
+  position: absolute;
+  inset: 0;
+  animation: heroDrift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero__plate {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: heroDrift 34s ease-in-out infinite alternate;
+}
+
+.hero__pieces {
+  position: absolute;
+  inset: 0;
+}
+
+/* Each product sits exactly where it sits in the still. */
+.hero__piece {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  pointer-events: none;
+}
+
+.hero__piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: floatPiece var(--dur, 16s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
   will-change: transform;
+}
+
+@keyframes floatPiece {
+  from { transform: translate3d(0, -5px, 0) rotate(calc(var(--rot, 0.5deg) * -1)); }
+  to   { transform: translate3d(0, 5px, 0) rotate(var(--rot, 0.5deg)); }
 }
 
 .hero__ghost {
@@ -1612,7 +1649,8 @@ body.intro-lock { overflow: hidden; }
 .hero__ghost { will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__art { animation: none; }
+  .hero__zoom { animation: none; }
+  .hero__piece img { animation: none; }
   .streak--run { animation: none; opacity: 0; }
   .section::after { display: none; }
   .section::before { transition: none; transform: scaleX(1); opacity: 0.6; }
