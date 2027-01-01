@@ -11,8 +11,8 @@
   --line-strong: rgba(255, 255, 255, 0.2);
   --white: #f6f2ea;
   --body-text: #c7c2b8;
-  --muted: #928c81;
-  --dim: #645f55;
+  --muted: #aaa49a;
+  --dim: #8a8478;
   --gold: #e0b25c;
   --gold-deep: #b8892f;
   --gold-glow: rgba(224, 178, 92, 0.18);
@@ -96,9 +96,9 @@ p { margin: 0; }
 
 .mono {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 12.5px;
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -154,17 +154,17 @@ p { margin: 0; }
   color: var(--dim);
   margin-left: 6px;
   letter-spacing: 0.18em;
-  font-size: 9.5px;
+  font-size: 12.5px;
 }
 
 .nav__links { display: none; }
 
 .nav__links a {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 13px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--body-text);
   transition: color 0.4s var(--ease);
   padding: 6px 1px;
 }
@@ -180,8 +180,8 @@ p { margin: 0; }
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease);
 }
@@ -245,7 +245,7 @@ p { margin: 0; }
 
 .nav__mobile a span {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--dim);
   letter-spacing: 0.1em;
 }
@@ -366,11 +366,11 @@ p { margin: 0; }
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--body-text);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -421,9 +421,9 @@ p { margin: 0; }
   justify-content: center;
   gap: 10px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 15px 22px;
   border-radius: 999px;
@@ -470,10 +470,10 @@ p { margin: 0; }
 
 .hero__stats dt {
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--body-text);
 }
 
 .hero__stats dd {
@@ -506,8 +506,8 @@ p { margin: 0; }
 
 .ticker__track span {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #6d736c;
   white-space: nowrap;
@@ -607,8 +607,8 @@ p { margin: 0; }
 
 .band__label {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(7, 6, 7, 0.6);
   white-space: nowrap;
@@ -719,7 +719,7 @@ p { margin: 0; }
   backdrop-filter: blur(12px);
   color: var(--white);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
@@ -763,9 +763,9 @@ p { margin: 0; }
 
 .tag {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--lime);
   border: 1px solid rgba(224, 178, 92, 0.4);
@@ -775,8 +775,8 @@ p { margin: 0; }
 
 .card__category {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   color: var(--muted);
   text-transform: uppercase;
 }
@@ -794,8 +794,8 @@ p { margin: 0; }
 
 .card__specs dt {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
 }
@@ -848,7 +848,7 @@ p { margin: 0; }
 .service__num {
   grid-area: num;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
   color: var(--lime);
   padding-top: 8px;
@@ -873,7 +873,7 @@ p { margin: 0; }
 .service__out {
   grid-area: out;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--dim);
@@ -909,7 +909,7 @@ p { margin: 0; }
 
 .principles span {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
   color: var(--lime);
   padding-top: 3px;
@@ -929,7 +929,7 @@ p { margin: 0; }
 
 .about__honest {
   margin-top: 24px;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.7;
   color: #868c85;
   border-left: 1px solid var(--lime);
@@ -959,8 +959,8 @@ p { margin: 0; }
 
 .case__index {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   color: var(--lime);
 }
 
@@ -974,8 +974,8 @@ p { margin: 0; }
 .case__sub {
   margin-top: 6px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -986,11 +986,11 @@ p { margin: 0; }
 
 .case__field h4 {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12.5px;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--body-text);
   margin-bottom: 8px;
 }
 
@@ -1008,8 +1008,8 @@ p { margin: 0; }
 
 .case__specs dt {
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
   white-space: nowrap;
@@ -1017,15 +1017,15 @@ p { margin: 0; }
 
 .case__specs dd {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
   text-align: right;
 }
 
 .case__status {
-  font-size: 11.5px;
+  font-size: 13.5px;
   line-height: 1.65;
-  color: #767c75;
+  color: var(--muted);
   border-top: 1px dashed var(--line);
   padding-top: 16px;
 }
@@ -1058,10 +1058,10 @@ p { margin: 0; }
 
 .contact__label {
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--body-text);
 }
 
 .contact__value {
@@ -1086,10 +1086,10 @@ p { margin: 0; }
 .contact__note {
   margin-top: 20px;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--body-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -1113,10 +1113,10 @@ p { margin: 0; }
 .footer__meta,
 .footer__legal {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12.5px;
   line-height: 1.8;
-  letter-spacing: 0.06em;
-  color: #6b716a;
+  letter-spacing: 0.08em;
+  color: var(--body-text);
   max-width: 78ch;
   text-transform: uppercase;
 }
@@ -1496,8 +1496,8 @@ body.intro-lock { overflow: hidden; }
   right: clamp(16px, 4vw, 40px);
   bottom: clamp(16px, 4vw, 36px);
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #cfd4cd;
   background: transparent;
@@ -1559,8 +1559,8 @@ body.intro-lock { overflow: hidden; }
   right: 14px;
   z-index: 2;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
   background: var(--lime);
@@ -1574,7 +1574,7 @@ body.intro-lock { overflow: hidden; }
 .project__media video { width: 100%; max-height: 72vh; display: block; object-fit: contain; }
 
 .project__body { padding: 20px 24px 26px; }
-.project__cat { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime); margin: 0 0 8px; }
+.project__cat { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); margin: 0 0 8px; }
 .project__title { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(22px, 3.4vw, 34px); margin: 0 0 8px; color: #fff; }
 .project__proof { margin: 0; max-width: 62ch; }
 
