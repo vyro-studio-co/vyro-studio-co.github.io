@@ -452,7 +452,7 @@ const CONTACT = {
       hy += (ty - hy) * 0.09;
       heroArt.style.transform =
         "perspective(1400px) translate3d(" + (hx * -16).toFixed(2) + "px," + (hy * -11).toFixed(2) + "px,0) " +
-        "rotateX(" + (hy * 1.4).toFixed(2) + "deg) rotateY(" + (hx * -1.8).toFixed(2) + "deg)";
+        "rotateX(" + (hy * 0.9).toFixed(2) + "deg) rotateY(" + (hx * -1.2).toFixed(2) + "deg)";
       if (heroStreaks) {
         heroStreaks.style.transform =
           "translate3d(" + (hx * -34).toFixed(2) + "px," + (hy * -22).toFixed(2) + "px,0)";

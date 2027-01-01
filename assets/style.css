@@ -283,8 +283,16 @@ p { margin: 0; }
 .hero__zoom {
   position: absolute;
   inset: 0;
-  animation: heroDrift 34s ease-in-out infinite alternate;
+  /* grows downward from the top edge, so the slow push never eats the top of
+     the composition; the crop only ever happens in the floor at the bottom */
+  transform-origin: 50% 0;
+  animation: heroPush 34s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+@keyframes heroPush {
+  from { transform: scale(1); }
+  to   { transform: scale(1.035); }
 }
 
 .hero__plate {
