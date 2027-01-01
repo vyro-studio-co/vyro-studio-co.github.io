@@ -1586,6 +1586,14 @@ body.intro-lock { overflow: hidden; }
 .project__title { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(22px, 3.4vw, 34px); margin: 0 0 8px; color: #fff; }
 .project__proof { margin: 0; max-width: 62ch; }
 
+.project__status {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 @media (hover: none), (pointer: coarse) {
   .player__hover-play { display: grid; opacity: 0.92; transform: scale(0.78); }
 }

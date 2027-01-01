@@ -492,12 +492,14 @@ const CONTACT = {
         const title = item.querySelector(".card__brand");
         const cat = item.querySelector(".card__category");
         const proof = item.querySelector(".card__proof");
+        const status = item.querySelector(".card__status");
 
         projectVideo.src = source ? source.getAttribute("src") : "";
         projectVideo.poster = source ? source.getAttribute("poster") : "";
         project.querySelector("[data-project-title]").textContent = title ? title.textContent : "";
         project.querySelector("[data-project-cat]").textContent = cat ? cat.textContent : "";
         project.querySelector("[data-project-proof]").textContent = proof ? proof.textContent : "";
+        project.querySelector("[data-project-status]").textContent = status ? status.textContent : "";
 
         project.showModal();
         const attempt = projectVideo.play();
