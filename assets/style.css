@@ -1664,3 +1664,37 @@ body.intro-lock { overflow: hidden; }
   .section::before { transition: none; transform: scaleX(1); opacity: 0.6; }
   .section.is-in::after { animation: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Chrome's page translation rewrites the copy in place. Arabic runs are wider
+   than the Latin display type and the tight headline masks can't hold them, so
+   relax the typography only while the page is being translated. Nothing here
+   applies to the English page.
+   -------------------------------------------------------------------------- */
+html.translated-rtl .hero__title,
+html.translated-rtl .section__title {
+  letter-spacing: 0;
+  line-height: 1.22;
+  font-size: clamp(30px, 6.6vw, 84px);
+  text-transform: none;
+}
+
+html.translated-rtl .hero__title > span { white-space: normal; }
+
+html.translated-rtl .split .word { display: inline; overflow: visible; }
+html.translated-rtl .split .word > i { display: inline; transform: none; }
+
+html.translated-rtl .eyebrow,
+html.translated-rtl .contact__label,
+html.translated-rtl .service__num,
+html.translated-rtl .case__index,
+html.translated-rtl .ticker,
+html.translated-rtl .nav__links,
+html.translated-rtl .btn {
+  letter-spacing: 0.02em;
+}
+
+html.translated-rtl .hero__title,
+html.translated-rtl .hero__lede,
+html.translated-rtl .section__title,
+html.translated-rtl .service__desc { text-align: right; }
