@@ -489,13 +489,23 @@ const CONTACT = {
         if (!item) return;
 
         const source = item.querySelector("[data-video]");
+        const sourceUrl = source ? source.getAttribute("src") : "";
+        if (!sourceUrl) return;
+
         const title = item.querySelector(".card__brand");
         const cat = item.querySelector(".card__category");
         const proof = item.querySelector(".card__proof");
         const status = item.querySelector(".card__status");
 
-        projectVideo.src = source ? source.getAttribute("src") : "";
-        projectVideo.poster = source ? source.getAttribute("poster") : "";
+        // Reset the previous resource before selecting the next film.
+        projectVideo.pause();
+        projectVideo.removeAttribute("src");
+        projectVideo.load();
+        projectVideo.src = sourceUrl;
+        const posterUrl = source.getAttribute("poster");
+        if (posterUrl) projectVideo.poster = posterUrl;
+        else projectVideo.removeAttribute("poster");
+        projectVideo.load();
         project.querySelector("[data-project-title]").textContent = title ? title.textContent : "";
         project.querySelector("[data-project-cat]").textContent = cat ? cat.textContent : "";
         project.querySelector("[data-project-proof]").textContent = proof ? proof.textContent : "";
@@ -510,6 +520,8 @@ const CONTACT = {
     const close = function () {
       projectVideo.pause();
       projectVideo.removeAttribute("src");
+      projectVideo.removeAttribute("poster");
+      projectVideo.load();
       project.close();
     };
 
